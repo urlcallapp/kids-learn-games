@@ -1,4 +1,4 @@
-import {setupDrawing} from './drawing.js?v=2026-11-20-1';
+import {setupDrawing} from './drawing.js?v=2026-12-08-2';
 const script=document.querySelector('script[type="module"][data-config]');
 const {questions,topics,checkAnswer,meta}=await import(new URL(script.dataset.config,document.baseURI));
 let cleanupDrawing=()=>{};
@@ -6,7 +6,7 @@ const app=document.getElementById('app'),KEY=meta.key;
 let progress={},storageOK=true,round=[],index=0,value='',wrong=0,hinted=false,revealed=false,done=false,roundResults=[],scratch='',flashTimer=null;
 try {const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))for(const q of questions){const n=v[q.id];if(Number.isInteger(n)&&n>=1&&n<=3)progress[q.id]=n;}}catch{storageOK=false;}
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inline=s=>String(s).split(/([0-9(][0-9,\s()+\-−×÷=<>:→]*[0-9)])/g).map((part,i)=>i%2?'<bdi dir="ltr">'+escape(part)+'</bdi>':escape(part)).join('');
+const inline=s=>String(s).split(/([0-9(][0-9,\s()+\-−×÷=<>:→/]*[0-9)])/g).map((part,i)=>i%2?'<bdi dir="ltr">'+escape(part)+'</bdi>':escape(part)).join('');
 const ttsOK=()=>typeof window!=='undefined'&&'speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance==='function';
 function speakText(texts){if(!ttsOK())return;try{speechSynthesis.cancel();for(const t of [].concat(texts)){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u);}}catch{}}
 const stopSpeech=()=>{try{if(ttsOK())speechSynthesis.cancel();}catch{}};
@@ -34,7 +34,8 @@ function showReading(topic,qs,title){
 let roundTitle='';
 function bindTop(){document.getElementById('map').onclick=showMap;}
 function start(qs,title){roundTitle=title;round=qs;index=0;roundResults=[];loadQuestion();}
-function displayHTML(q){if(q.noDisplay)return '';const passage=q.passage?`<div class="story passage" dir="ltr">${inline(q.passage)}</div>`:'';const ps=q.reading?`<details class="reading-source"><summary>📖 חזרה לטקסט · פותחים וקוראים</summary>${passage}</details>`:passage;const d=`<div class="${q.textDisplay?'story':'expression'}" ${q.textDisplay&&!q.ltr?'':'dir="ltr"'}${q.flash?' id="flash-display"':''}>${inline(q.display)}</div>`;if(!q.flash)return ps+d;return `<div class="flash-wrap">${d}<div class="flash-cover" id="flash-cover" hidden><span class="flash-label">עכשיו בעל פה!</span><button type="button" class="button secondary" id="peek">הצצה קטנה · כמו רמז</button></div></div>`;}
+function figureHTML(q){return q.figure?`<div class="figure">${q.figure}</div>`:'';}
+function displayHTML(q){if(q.noDisplay)return figureHTML(q);const passage=q.passage?`<div class="story passage" dir="ltr">${inline(q.passage)}</div>`:'';const ps=q.reading?`<details class="reading-source"><summary>📖 חזרה לטקסט · פותחים וקוראים</summary>${passage}</details>`:passage;const d=`<div class="${q.textDisplay?'story':'expression'}" ${q.textDisplay&&!q.ltr?'':'dir="ltr"'}${q.flash?' id="flash-display"':''}>${inline(q.display)}</div>`;if(!q.flash)return figureHTML(q)+ps+d;return `<div class="flash-wrap">${d}<div class="flash-cover" id="flash-cover" hidden><span class="flash-label">עכשיו בעל פה!</span><button type="button" class="button secondary" id="peek">הצצה קטנה · כמו רמז</button></div></div>`;}
 function loadQuestion(){stopSpeech();clearTimeout(flashTimer);flashTimer=null;const q=round[index];value=q.kind==='multi'?[]:(q.kind==='pair'||q.kind==='pairRange')?['','']:'';wrong=0;hinted=false;revealed=false;done=false;scratch='';renderQuestion();window.scrollTo({top:0,behavior:'instant'});document.getElementById('question-title').focus();}
 function speakHTML(q){if(!q.speak||!ttsOK())return '';return `<div class="speak-row"><button type="button" class="text-button" id="speak">🔈 הקראה באנגלית</button>${q.speakChoices?'<button type="button" class="text-button" id="speak-choices">🔈 הקראת האפשרויות</button>':''}</div>`;}
 function inputHTML(q){if(q.kind==='multi')return `<p class="quiet">אפשר לבחור כמה מספרים, ואז לבדוק.</p><div class="choices multi">${q.choices.map(c=>`<button type="button" class="choice" data-value="${c}" aria-pressed="false">${c}</button>`).join('')}</div>`;

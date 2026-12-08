@@ -87,3 +87,10 @@ Standalone dataset like `times-table`: its own topics, questions and `checkAnswe
 ### Yellow workbook reading area
 
 The English map has optional `meta.sections`; ten original review stations remain intact and five workbook stations live in a separate yellow area. `workbook.js` holds the fictional textbook characters and 48 new exercises. Topics with `reading` show a read-first screen with browser speech before starting their challenges. Each challenge retains a collapsible passage and read-aloud controls. The house description is a text adaptation of the photographed illustration. No source photos or personal child details are published. `reading: true` on a question enables the collapsible passage. Existing storage keys and question IDs are unchanged. Other games do not opt into sections or reading screens.
+
+## Mid-year math games (`games/midyear-practice/`, `games/midyear-exam/`)
+
+- `midyear-exam`: the grade 4 mid-year math exam, versions A and B, as a game. Same numbers and figures as the printed exam (49 items per version, 12 stations per version, shown as two sections). Answers are pinned in `tests/midyear.test.js` against the teacher answer key in the exam files. Storage key `kids-learn-games.midyear-exam.v1`.
+- `midyear-practice`: 85 generated-in-code exercises in 11 stations on the same topics (numbers to a million, simple fractions, rectangle and square). Storage key `kids-learn-games.midyear-practice.v1`.
+- Both use the shared engine. New optional question fields: `figure` (an inline SVG string, shown above the question) and `noDisplay` (hide the text expression when the figure is the question). Figures are drawn in `figures.js` (circle, bar, grid, compare, complete-to-one, square with diagonals, numbered shapes, line pairs), so there are no image files. `midyear-lib.js` holds the shared `checkAnswer` (`accept` lists several valid choices) and number formatting.
+- Fractions are answered as a numerator/denominator pair (`kind:'pair'` with labels), a choice, or a count. The source exam files are not hosted, and no student details are in the repo (exam name, class and date fields are blank in the source).

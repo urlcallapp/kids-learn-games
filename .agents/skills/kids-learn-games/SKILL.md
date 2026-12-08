@@ -67,6 +67,10 @@ npm start                    # serve locally at http://127.0.0.1:4173 (needs HTT
 
 GitHub Pages serves every file with `Cache-Control: max-age=600` and that header cannot be changed. HTML pages revalidate within about ten minutes on their own, but only a versioned URL guarantees the browser fetches changed code. Every local `.js`/`.css` reference (`index.html`, `portal.js`, `game.js`, each game's `index.html` and `config.js`) carries the same site version token, e.g. `./portal.js?v=2026-11-11-1`. **Whenever you change any shared code, style or dataset, bump the token to a new unique value in all of these files at once.** `tests/versioning.test.js` fails if tokens differ, if a reference is unversioned, or if a versioned file changed without a bump; when a change is intended, it prints the new fingerprint to record in `tests/site-fingerprint.txt` together with the new token. Large stable assets (the workbook PDF, favicons, images) stay unversioned so they keep caching well. Note the limit: a visitor whose cached HTML is still fresh can see the previous page for up to about ten minutes after a push; the versioned URLs make sure everything the HTML then loads is current.
 
+## Figures and mid-year games
+
+`q.figure` (inline SVG string, from `figures.js`) renders above the question; add `noDisplay:true` when the figure replaces the text expression. `games/midyear-practice` and `games/midyear-exam` use them with `midyear-lib.js` (`checkAnswer` supports `accept` for several valid choices). Keep every new `.js`/`.css` file under the same `?v=` token and list it in `tests/versioning.test.js`.
+
 ## Rules
 
 - Do not change gameplay, scoring (3/2/1 stars, best score kept) or existing exercises unless asked.
