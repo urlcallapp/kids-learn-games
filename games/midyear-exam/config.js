@@ -1,5 +1,5 @@
-import {circle,bar,grid,compare,complete,squareDiagonals,shapes,linePair} from '../../figures.js?v=2026-12-08-2';
-import {checkAnswer,fmt} from '../../midyear-lib.js?v=2026-12-08-2';
+import {circle,bar,grid,compare,complete,squareDiagonals,shapes,linePair} from '../../figures.js?v=2026-12-08-5';
+import {checkAnswer,fmt} from '../../midyear-lib.js?v=2026-12-08-5';
 // מבחן מחצית במתמטיקה לכיתה ד׳, גרסאות א׳ וב׳, בצורה דיגיטלית. אותן שאלות ואותם מספרים כמו במבחן המודפס,
 // עם רמזים והסברים. אין בקבצים שם או פרט אישי של תלמיד: רק השמות הבדיוניים שבשאלות עצמן.
 export {checkAnswer};
@@ -129,4 +129,4 @@ const B={
  perp:{choices:['KL ו־LM','KL ו־NM','LM ו־KN','KM ו־LN'],answer:['KL ו־LM'],expl:'KL ו־LM הן צלעות סמוכות ויוצרות זווית ישרה, ולכן הן מאונכות.'}
 };
 build('b',B);
-export const meta={key:'kids-learn-games.midyear-exam.v1',title:'מבחן המחצית במתמטיקה · דיגיטלי',eyebrow:'חשבון · כיתה ד׳ · מבחן מחצית',intro:'שתי גרסאות של מבחן המחצית, אותן שאלות כמו בדף המודפס, אבל עם רמזים, הסברים וכוכבים. בוחרים גרסה ופותרים שאלה אחרי שאלה: מספרים בתחום המיליון, שברים וגאומטריה.',source:null,sections:[{id:'a',title:'גרסה א׳',description:'12 שאלות: מספרים בתחום המיליון (40 נק׳), שברים פשוטים (30 נק׳) וגאומטריה (30 נק׳).'},{id:'b',title:'גרסה ב׳',description:'אותו מבנה עם מספרים וצורות אחרים. שווה לפתור את שתי הגרסאות.'}]};
+export const meta={key:'kids-learn-games.midyear-exam.v1',title:'מבחן המחצית במתמטיקה · דיגיטלי',eyebrow:'חשבון · כיתה ד׳ · מבחן מחצית',intro:'שתי גרסאות של מבחן המחצית, אותן שאלות כמו בדף המודפס, אבל עם רמזים, הסברים וכוכבים. בוחרים גרסה ופותרים שאלה אחרי שאלה: מספרים בתחום המיליון, שברים וגאומטריה.',source:null,printFiles:[{label:'גרסה א׳',href:'../../assets/exams/midyear-exam-a-print.pdf'},{label:'גרסה ב׳',href:'../../assets/exams/midyear-exam-b-print.pdf'}],teacherKeys:{prompt:'חשבו את התוצאה וכתבו אותה כמספר:',question:'245,368 + 132,517 + 408,976 − 291,085',files:[{label:'גרסה א׳',href:'../../assets/teacher/midyear-key-a.bin'},{label:'גרסה ב׳',href:'../../assets/teacher/midyear-key-b.bin'}]},sections:[{id:'a',title:'גרסה א׳',description:'12 שאלות: מספרים בתחום המיליון (40 נק׳), שברים פשוטים (30 נק׳) וגאומטריה (30 נק׳).'},{id:'b',title:'גרסה ב׳',description:'אותו מבנה עם מספרים וצורות אחרים. שווה לפתור את שתי הגרסאות.'}]};

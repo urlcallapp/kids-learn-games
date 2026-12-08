@@ -78,3 +78,7 @@ GitHub Pages serves every file with `Cache-Control: max-age=600` and that header
 - No external fonts, scripts, trackers, paid assets or API keys. No personal details of children in code, commits, assets or docs.
 - Keep all user-facing text in Hebrew and layout RTL-safe.
 - Publishing is a push to `main`; Pages deploys from the repo root. After pushing, check the live portal and game URLs.
+
+## Print files and teacher key (midyear-exam)
+
+`meta.printFiles` renders open print buttons (student PDFs in `assets/exams/`). `meta.teacherKeys` renders a gate: the teacher answer-key PDFs in `assets/teacher/*.bin` are AES-GCM encrypted (key from PBKDF2 of the answer to the gate question, `scripts/encrypt-teacher-keys.mjs`), decrypted in the browser. Plain key PDFs are never committed. This deters children, it is not real security: the answer is a number that can be brute-forced offline. Changing the question means re-encrypting.

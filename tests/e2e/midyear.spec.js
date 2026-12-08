@@ -83,3 +83,34 @@ for(const [slug,list] of [['midyear-exam',exam],['midyear-practice',prac]]){
   expect(errors).toEqual([]);
  });
 }
+
+test('digital exam page offers print-ready student PDFs for versions A and B',async({page,request})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/games/midyear-exam/');
+ const links=page.locator('a.print-btn');
+ await expect(links).toHaveCount(2);
+ for(const [i,label] of [[0,'גרסה א׳'],[1,'גרסה ב׳']]){
+  await expect(links.nth(i)).toContainText('הדפסה');await expect(links.nth(i)).toContainText(label);
+  await expect(links.nth(i)).toHaveAttribute('target','_blank');
+  const res=await request.get(await links.nth(i).evaluate(a=>a.href));expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('pdf');
+ }
+ await expect(page.locator('a[href$=".docx"]')).toHaveCount(0);
+ await page.screenshot({path:`${process.env.SCREENSHOT_DIR||'test-results/screenshots'}/midyear-print-buttons.png`,fullPage:false});
+});
+
+test('teacher key is encrypted, wrong answer is rejected, right answer opens both keys',async({page,request})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/games/midyear-exam/');
+ for(const f of ['a','b']){const r=await request.get(`/assets/teacher/midyear-key-${f}.bin`);expect(r.status()).toBe(200);expect((await r.body()).subarray(28,32).toString()).not.toContain('%PDF');}
+ await page.locator('.teacher-gate summary').click();
+ await page.locator('#teacher-answer').fill('123456');await page.getByRole('button',{name:'פתיחת המחוון'}).click();
+ await expect(page.locator('#teacher-msg')).toContainText('לא נכון');await expect(page.locator('#teacher-links a')).toHaveCount(0);
+ await page.locator('#teacher-answer').fill('495,776');await page.getByRole('button',{name:'פתיחת המחוון'}).click();
+ await expect(page.locator('#teacher-msg')).toContainText('נכון!',{timeout:30000});
+ const links=page.locator('#teacher-links a');await expect(links).toHaveCount(2);
+ const bytes=await links.first().evaluate(async a=>{const b=new Uint8Array(await (await fetch(a.href)).arrayBuffer());return String.fromCharCode(...b.slice(0,5));});
+ expect(bytes).toBe('%PDF-');
+ await page.locator('.teacher-gate').scrollIntoViewIfNeeded();
+ await page.screenshot({path:`${process.env.SCREENSHOT_DIR||'test-results/screenshots'}/midyear-teacher-gate.png`});
+});

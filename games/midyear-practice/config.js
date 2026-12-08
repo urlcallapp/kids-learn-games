@@ -1,5 +1,5 @@
-import {circle,bar,grid,compare,complete,squareDiagonals,shapes,linePair} from '../../figures.js?v=2026-12-08-2';
-import {checkAnswer,fmt} from '../../midyear-lib.js?v=2026-12-08-2';
+import {circle,bar,grid,compare,complete,squareDiagonals,shapes,linePair} from '../../figures.js?v=2026-12-08-5';
+import {checkAnswer,fmt} from '../../midyear-lib.js?v=2026-12-08-5';
 // תרגול לקראת מבחן המחצית בכיתה ד׳: מספרים בתחום המיליון, שברים פשוטים וגאומטריה של מלבן וריבוע.
 // התרגילים נוצרים בקוד עם מספרים קבועים מראש (לא אקראיים), והתשובות מחושבות. אין כאן פרטים אישיים.
 export {checkAnswer};

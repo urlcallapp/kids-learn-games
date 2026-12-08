@@ -94,3 +94,7 @@ The English map has optional `meta.sections`; ten original review stations remai
 - `midyear-practice`: 85 generated-in-code exercises in 11 stations on the same topics (numbers to a million, simple fractions, rectangle and square). Storage key `kids-learn-games.midyear-practice.v1`.
 - Both use the shared engine. New optional question fields: `figure` (an inline SVG string, shown above the question) and `noDisplay` (hide the text expression when the figure is the question). Figures are drawn in `figures.js` (circle, bar, grid, compare, complete-to-one, square with diagonals, numbered shapes, line pairs), so there are no image files. `midyear-lib.js` holds the shared `checkAnswer` (`accept` lists several valid choices) and number formatting.
 - Fractions are answered as a numerator/denominator pair (`kind:'pair'` with labels), a choice, or a count. The source exam files are not hosted, and no student details are in the repo (exam name, class and date fields are blank in the source).
+
+## Print files and teacher key
+
+The digital mid-year exam links two student PDFs (pages 1-4 of the originals, no answers) for printing. The teacher key is stored only as encrypted files and opens after the visitor answers a hard calculation; the check is client-side (WebCrypto), so it keeps kids out but is not a security boundary.
